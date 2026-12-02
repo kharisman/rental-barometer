@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- KONSEP: setelah disetujui pemilik, lengkapi alamat dan armada, hapus noindex dan .konsep, lalu ubah DEMO menjadi false -->
+<meta name="robots" content="noindex,nofollow">
+<title>Barometer Rental Palembang | Sewa Mobil, Hiace, Bus</title>
+<meta name="description" content="Sewa mobil, Hiace, dan bus pariwisata di Palembang. Geser jumlah penumpang untuk melihat kendaraan yang cocok.">
+<meta property="og:title" content="Konsep desain: Barometer Rental Palembang">
+<meta property="og:description" content="Geser jumlah penumpang, lihat kendaraan yang cocok.">
+<meta property="og:image" content="https://kharisman.github.io/rental-barometer/assets/preview.jpg">
+<meta name="theme-color" content="#0b4a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230b4a52'/%3E%3Cpath d='M16 18L24 8' stroke='%23ff8a2b' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='18' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Konsep: barometer. Jarumnya menunjuk kendaraan yang cocok untuk jumlah penumpang. */
+:root{--petrol:#0b4a52;--orange:#ff8a2b;--ink:#10282c;--muted:#4b6165;--line:#c9d7d9;--pale:#e8f1f2;--hiace:#7cc6cf;--bus:#f5d04c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;color:var(--ink);background:#fff;font:400 1.0625rem/1.6 Barlow,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.04;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(2.7rem,6vw,5rem);letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.01em}
+h3{font-size:1.5rem;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1160px,100%);margin-inline:auto;padding-inline:20px}
+.band{padding-block:clamp(60px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:8px;background:var(--orange);color:var(--ink);font:700 1.05rem/1.3 Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffa355}
+.konsep{background:var(--ink);color:#fff;text-align:center;padding:8px 20px;font-size:.92rem}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:26px;min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:800 1.35rem/1.1 "Barlow Semi Condensed",sans-serif}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:600;padding-block:10px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+
+.hero{background:var(--petrol);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px 64px;align-items:center;padding-block:clamp(40px,5vw,72px)}
+.hero .lead{font-size:1.17rem;margin-top:20px;max-width:42ch}
+.alat{background:#fff;color:var(--ink);border-radius:18px;padding:26px clamp(18px,3vw,34px) 28px}
+.alat svg{display:block;width:100%;max-width:440px;margin-inline:auto}
+.alat text{font:700 9px "Barlow Semi Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+#jarum{transition:transform .45s cubic-bezier(.3,1.3,.6,1)}
+.geser{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:700;margin-top:6px}
+.geser output{font:800 1.9rem/1 "Barlow Semi Condensed",sans-serif}
+input[type=range]{width:100%;height:36px;accent-color:var(--petrol);cursor:pointer;margin:0}
+fieldset{border:0;min-width:0;margin-top:10px}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0}
+.chips span{display:block;padding:9px 15px;border:2px solid #7f979b;border-radius:8px;font-weight:600;line-height:1.3}
+.chips input:checked+span{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
+.hasil{margin:20px 0 16px;border-top:1px solid var(--line);padding-top:16px}
+.hasil h2{font-size:1.75rem}
+.alat .btn{width:100%}
+
+.unit{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:36px}
+.unit img{display:block;width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.unit p,.muted{color:var(--muted)}
+.lain{margin-top:32px;font-weight:500;max-width:75ch}
+.aturan{background:var(--pale)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin-top:32px}
+.two>div{border-top:5px solid var(--petrol);padding-top:18px}
+.two p{margin-top:8px;max-width:48ch}
+.guna{display:grid;grid-template-columns:1fr 1.3fr;gap:32px 72px}
+.guna ul{list-style:none;columns:2;column-gap:36px}
+.guna li{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line);font-weight:600}
+footer{background:var(--petrol);color:#fff}
+.foot{display:flex;flex-wrap:wrap;gap:28px 72px;align-items:center;justify-content:space-between;padding-block:clamp(44px,6vw,72px)}
+.foot .telp{font:800 clamp(2rem,5vw,3.2rem)/1.1 "Barlow Semi Condensed",sans-serif}
+.foot ul{list-style:none}
+.foot li a{display:inline-block;padding-block:4px}
+#note{position:fixed;z-index:9;left:50%;bottom:20px;translate:-50% 0;width:min(440px,calc(100% - 32px));background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:14px 18px;font-weight:700}
+#note:empty{border:0;padding:0}
+@media(max-width:900px){
+  nav{display:none}
+  .hero .wrap,.guna{grid-template-columns:1fr}
+  .unit{grid-template-columns:1fr 1fr;gap:28px 14px}
+}
+@media(max-width:600px){.two{grid-template-columns:1fr}.brand{font-size:1.15rem}.top .wrap{gap:10px}.top .btn{padding-inline:15px;white-space:nowrap}.unit h3{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#jarum{transition:none}}
+</style>
+</head>
+<body>
+<p class="konsep">Konsep desain, bukan situs resmi Barometer Rental. Tombol kontak belum aktif.</p>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#atas"><svg width="42" height="42" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#0b4a52"/><path d="M16 18L24 8" stroke="#ff8a2b" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="18" r="4" fill="#fff"/></svg>Barometer Rental</a>
+  <nav aria-label="Menu utama"><a href="#armada">Armada</a><a href="#aturan">Aturan sewa</a><a href="#kontak">Kontak</a></nav>
+  <a class="btn" href="#alat">Pilih mobil</a>
+</div></header>
+
+<main>
+<section class="hero" id="atas"><div class="wrap">
+  <div><h1>Berapa orang yang berangkat?</h1><p class="lead">Geser jumlahnya dan jarum akan menunjuk kendaraan yang cocok. Sewa mobil, Hiace, dan bus untuk dalam dan luar kota Palembang.</p></div>
+  <form class="alat" id="alat">
+    <svg viewBox="-120 -116 240 132" aria-hidden="true">
+      <g fill="none" stroke-width="22"><path stroke="#ff8a2b" d="M-95 0A95 95 0 0 1-47.5-82.3"/><path stroke="#7cc6cf" d="M-47.5-82.3A95 95 0 0 1 47.5-82.3"/><path stroke="#f5d04c" d="M47.5-82.3A95 95 0 0 1 95 0"/></g>
+      <text x="-58" y="-31">Mobil</text><text x="0" y="-65">Hiace</text><text x="58" y="-31">Bus</text>
+      <g id="jarum"><path d="M-4 0L0-57L4 0z" fill="#10282c"/></g><circle r="10" fill="#10282c"/>
+    </svg>
+    <div class="geser"><label for="n">Jumlah penumpang</label><output id="jml" for="n"></output></div>
+    <input type="range" id="n" min="1" max="40" value="10">
+    <fieldset><legend>Keperluan</legend><div class="chips">
+      <label><input type="radio" name="k" value="wisata" checked><span>Wisata</span></label>
+      <label><input type="radio" name="k" value="perjalanan dinas"><span>Dinas</span></label>
+      <label><input type="radio" name="k" value="pernikahan"><span>Pernikahan</span></label>
+      <label><input type="radio" name="k" value="antar jemput bandara"><span>Bandara</span></label>
+    </div></fieldset>
+    <div class="hasil" aria-live="polite"><h2 id="saran"></h2><p id="ket"></p></div>
+    <button class="btn">Tanya harga lewat WhatsApp</button>
+  </form>
+</div></section>
+
+<section class="band" id="armada"><div class="wrap">
+  <h2>Armada yang bisa disewa</h2>
+  <div class="unit">
+    <article><img src="assets/innova.jpg" alt="Toyota Innova Reborn"><h3>Innova Reborn</h3><p>Keluarga dan dinas</p></article>
+    <article><img style="object-position:bottom" src="assets/hiace.jpg" alt="Toyota Hiace putih"><h3>Toyota Hiace</h3><p>14–16 kursi, termasuk driver</p></article>
+    <article><img src="assets/pengantin.jpg" alt="Mobil mewah dengan hiasan bunga pengantin"><h3>Vellfire</h3><p>Mobil pengantin dan tamu penting</p></article>
+    <article><img src="assets/fortuner.jpg" alt="Toyota Fortuner hitam"><h3>Fortuner</h3><p>Luar kota dan proyek</p></article>
+    <article><img src="assets/pajero.jpg" alt="Mitsubishi Pajero Sport hitam"><h3>Pajero Sport</h3><p>Luar kota dan proyek</p></article>
+    <article><img src="assets/landcruiser.jpg" alt="Toyota Land Cruiser hitam"><h3>Land Cruiser</h3><p>Tamu dinas dan relasi bisnis</p></article>
+  </div>
+  <p class="lain">Tersedia juga Alphard, Camry, Avanza, Triton double cabin, Elf, serta bus pariwisata medium dan besar.</p>
+</div></section>
+
+<section class="band aturan" id="aturan"><div class="wrap">
+  <h2>Dengan driver atau lepas kunci?</h2>
+  <div class="two">
+    <div><h3>Perorangan</h3><p>Sewa sudah termasuk driver dan BBM. Lepas kunci tidak tersedia untuk perorangan.</p></div>
+    <div><h3>Perusahaan dan instansi</h3><p>Bisa lepas kunci atau dengan driver. Tersedia sewa harian, mingguan, dan bulanan.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap guna">
+  <div><h2>Dipakai untuk apa saja</h2><p class="muted" style="margin-top:14px">Driver kami berpengalaman dan mengenal tempat wisata di Palembang dan sekitarnya.</p></div>
+  <ul><li>Wisata keluarga</li><li>Wisata kuliner</li><li>Mobil pengantin</li><li>Wisuda</li><li>Kunjungan kerja</li><li>Proyek</li><li>Bandara dan hotel</li><li>Acara dan rapat</li></ul>
+</div></section>
+</main>
+
+<footer id="kontak"><div class="wrap foot">
+  <div><h3>Telepon dan WhatsApp</h3><a class="telp kontak" href="tel:+6281367646000">0813-6764-6000</a></div>
+  <ul><li>Barometer Rental, Palembang</li><li><a href="https://www.instagram.com/barometer_rental_palembang/" target="_blank" rel="noopener">Instagram</a></li></ul>
+</div></footer>
+<div id="note" role="status"></div>
+
+<script>
+const DEMO=true, WA='6281367646000';
+const $=id=>document.getElementById(id);
+// Tiap kendaraan mengisi sepertiga busur: 1-6, 7-14, 15-40 penumpang
+const sudut=n=>n<=6?-84+(n-1)/5*48:n<=14?-24+(n-7)/7*48:36+(n-15)/25*48;
+function saran(n,k){
+  if(n<=6)return k==='pernikahan'?['Vellfire atau Alphard','Bisa dihias sebagai mobil pengantin.']:k==='perjalanan dinas'?['Innova, Fortuner, atau Pajero Sport','Cocok untuk tamu dinas dan luar kota.']:['Innova Reborn','Cocok untuk keluarga atau rombongan kecil.'];
+  if(n<=14)return ['Toyota Hiace','14–16 kursi, sudah termasuk driver.'];
+  return ['Bus pariwisata','Pilih bus medium atau besar, atau gabungkan beberapa Hiace.'];
+}
+const isi=()=>[+$('n').value,document.querySelector('[name=k]:checked').value];
+function segarkan(){
+  const [n,k]=isi(),[a,b]=saran(n,k);
+  $('jml').textContent=n===40?'40+ orang':n+' orang';$('jarum').style.transform=`rotate(${sudut(n)}deg)`;
+  $('saran').textContent=a;$('ket').textContent=b;
+}
+function pesan(){const [n,k]=isi();return `Halo Barometer Rental, saya ingin menanyakan harga sewa ${saran(n,k)[0]} untuk ${k}, ${n===40?'40 orang atau lebih':n+' orang'}.`}
+$('alat').addEventListener('input',segarkan);segarkan();
+let t;
+function info(){$('note').textContent='Ini masih konsep, jadi tombol kontak belum aktif.';clearTimeout(t);t=setTimeout(()=>$('note').textContent='',4000)}
+$('alat').addEventListener('submit',e=>{e.preventDefault();DEMO?info():location.href=`https://wa.me/${WA}?text=${encodeURIComponent(pesan())}`});
+if(DEMO)document.querySelectorAll('.kontak').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();info()}));
+</script>
+</body>
+</html>
